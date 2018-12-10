@@ -86,24 +86,13 @@ At the end of the workshop you will be able to:
     Eigen sprites en glyphs ontwikkelen.
 
 
-## What do you need?
-
-Your laptop with:
-
-* a web browser, like Firefox, Chrome or Safari.
-* a proper text editor, like [Visual Studio Code], [Nodepad ++](), [SublimeText](http://www.sublimetext.com/) or [Brackets](http://brackets.io/) with [Syntax Highlighting](https://en.wikipedia.org/wiki/Syntax_highlighting).
-* a Github account. Create one at [www.github.com](https://github.com/join?source=header-home).
-* internet.
-
->### Syntax Highlighting
->
-> Syntax highlighting is a feature of text editors that are used for programming, scripting, or mark-up languages, such as HTML. It displays text, especially source code, in different colours and fonts according to the category of terms to make them more visually distinct. Highlighting does not affect the meaning of the text itself; it is intended only for human readers.
-
 ## How does this tutorial work?
 
-Just follow the links. At the bottom of each step is the link to the next step. All the steps can also be seen in the Table of Contents on the right. 
+Just follow the links or the sidebar. At the bottom of each step is the link to the next step.
 
-:arrow_right: Takes you to the next step
+:fast_forward: Takes you to the next step
+
+In the tutorials you will see:
 
 :arrow_forward: This are the things that you should do, execute, get working! Hands on! 
 
@@ -121,13 +110,15 @@ Some background information, extra information or debug tips are shown in grey :
 > or
 > Some extra explanation
 
+:link: Some additional reading materials or [interesting Links](https://findtheinvisiblecow.com/). 
+
 ## Preparation
 
 :arrow_forward: On your computer create a directory for yourself, where we can work in today. For example:
 
-	/home/niene/Documents/MyFirstWebMap
+	/home/niene/Documents/MyVectorTileMap
 
-We'll save everything we make and download today in this directory. During this workshop it is referred to as `yourDirectory`.
+In these directories we save everything we make and download today. During this workshop it is referred to as :open_file_folder:`yourDirectory`.
 
 ## Let's start!
 

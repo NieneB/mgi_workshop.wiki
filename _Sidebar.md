@@ -26,7 +26,9 @@
 
 ## **In case you need it**
 
+**In case you need it:**
+* [[Troubleshooting]] WebGL support? 
+* [[CORS headers]]
+* [[running things locally]]
 * [[Making a web page]]
-* [[Running a local server]]
 * [[Interesting Links]]
-
