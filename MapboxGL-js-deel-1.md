@@ -1,15 +1,149 @@
-# Zelf een standaard kaart maken met MapboxGL.js
 
-:arrow_forward: Open het bestand [basemap.html](basemap.html) 2 keer! 1 keer in de browser, en 1 keer in je tekst editor.
+# Making a map with HTML and JavaScript
 
 We will start with the most basic form of using MapboxGL.js using their already provided styles. In order to use the default styles and data we need a Mapbox token. Later on we will use MapboxGL.js without this token, because we will use our own data and styles! 
 
 
-De kaart doet het nog niet, want je moet een access token gebruiken om gebruik te maken van de Mapbox services:
+:link: If you are not that comfortable with HTML, CSS and JavaScript yet, this [Making a Web page](https://github.com/NieneB/Webmapping_for_beginners/wiki/Making-a-web-page) tutorial will help you along!
 
-:arrow_forward: Gebruik je eigen access token!  
+:arrow_right: If you already know some HTML, CSS and JavaScript, you can start immediately with this tutorial and read through the HTML explanations. 
 
-Vervang `mapboxgl.accessToken = 'yourowntoken';` met de token die je van Mapbox studio hebt gekregen in de vorige stap. 
+:arrow_right: Feel real confident? Just skip [Setting up the basics](#setting-up-the-basics) and go to [Setting up mapboxGL.js](#setting-up-mapboxgl.js)
+
+## Setting up the basics 
+
+### HTML 
+
+:arrow_forward: Open your text editor.
+
+:arrow_forward: Create an empty file to make your basic HTML page. Copy the following into your file:
+
+``` html
+<!DOCTYPE html>
+  <html>
+    <head>
+      <title> My title </title>
+    </head>
+  <body>
+    <H1>Example</H1>
+  </body>
+</html>
+```
+
+:arrow_forward: Save the file in :open_file_folder:`yourDirectory` and call the file `index.html`.
+
+:arrow_forward: Change the title to “My first MapoxGL map".
+
+:arrow_forward: Place a `<div>` in the `<body>` 
+
+
+``` html
+<div id="map"></div>
+```
+
+The `<div>` is a kind of frame where our map will come! This frame does not contain anything yet. We will have to give it some dimensions in order to show content. We will specify the width and height with CSS, so the `<div>` can be seen. Later, we will give content to the `<div>` with JavaScript. To be able to do that, we will need its **id** to be able to reference it.
+
+### CSS 
+
+:arrow_forward: Open a new file and save this as `main.css` in :open_file_folder:`yourDirectory`.
+
+With CSS we will style our `<div>` object. In the `main.css` we will reference to the `<div>` with a "#map" selector which indicates a object with the `id="map"` in the HTML. Now set the rule height(and optional width). 
+
+:arrow_forward: Copy this into your CSS file:
+
+``` css
+#map { 
+  height: 500px; 
+  width:100%;
+} 
+```
+
+:arrow_forward: Change the amount of pixels and/or percentage to the map size you prefer.
+
+To link our CSS file with our HTML objects we will have to put a link in our HTML file. 
+
+:arrow_forward: Go back to your index.html file and put the link to your CSS file in the `<head>`.
+
+
+``` html
+<link rel="stylesheet" href="main.css"/>
+```
+
+### JavaScript Libraries
+
+Now we will add the JavaScrip Library MapboxGL.js.
+
+:arrow_forward: Go to https://www.mapbox.com/mapbox-gl-js/api/.
+
+:arrow_forward: Scroll down and copy the link of the newest MapboxGL library release:
+
+
+``` html
+<script src='https://api.tiles.mapbox.com/mapbox-gl-js/v0.45.0/mapbox-gl.js'></script>
+<link href='https://api.tiles.mapbox.com/mapbox-gl-js/v0.45.0/mapbox-gl.css' rel='stylesheet' />
+```
+
+:arrow_forward: Include the JavaScript and CSS files in the `<head>` of your HTML file.
+
+### JavaScript 
+
+The last thing we need is add is a JavaScript file for our own custom JavaScript. 
+
+:arrow_forward: Make a new file and save the file in :open_file_folder:`yourDirectory`
+ and call the file `main.js`.
+
+:arrow_forward: Now include the `<script>` in the `<body>` of your HTML file. 
+
+Your HTML file should look like this:
+
+``` html
+<!doctype html>
+<html>
+  <head>
+    <title>My first MapboxGL map</title>  
+    <script src='https://api.tiles.mapbox.com/mapbox-gl-js/v0.45.0/mapbox-gl.js'></script>
+    <link href='https://api.tiles.mapbox.com/mapbox-gl-js/v0.45.0/mapbox-gl.css' rel='stylesheet'/>
+    <link rel="stylesheet" href="main.css"/>
+  </head>
+  <body>
+    <H1>example</H1>
+    <div id="map"></div>
+    <script src="main.js"></script>
+  </body>
+</html>
+```
+
+:arrow_forward: Now open the HTML file in your browser.
+
+You will only see a title. This is correct. We still have to set up our map. 
+
+## Setting up MapboxGL.js
+
+In the JavaScript file we need to define our map. 
+
+```js
+mapboxgl.accessToken = '<YourAccess token>';
+
+var map = new mapboxgl.Map({
+    container: 'map',
+    style: 'mapbox://styles/mapbox/streets-v9',
+    hash: true,
+    zoom: 11,
+    pitch: 60,
+    bearing: 62.4,
+    center: [ 4.8, 52.4]
+});
+```
+
+:arrow_forward: Copy this code into your `main.js` file and save it. 
+
+:arrow_forward: Use your own Mapbox Access token. You can find this when you log in to your own Mapbox account. 
+
+:information_source: `new mapboxgl.Map({...});` creates a mapbox GL map! 
+
+:information_source: `container: "map"` places the map in our `<div id="map">` object from the HTML file. 
+
+:information_source: `style: 'mapbox://styles/mapbox/streets-v9'` is the mapbox url for the tiles, style, fonts and Glyphs! . 
 
 
 A default Mapbox style contains all the elements we need for a map:
@@ -20,40 +154,31 @@ A default Mapbox style contains all the elements we need for a map:
 
 ![](img/tiles_styles_sprites_glyphs.png)
 
-This is how to initialize a basic map:
-
-```js
-var map = new mapboxgl.Map({
-        container: 'map-container',
-        style: 'mapbox://styles/mapbox/streets-v9',
-        hash: true,
-        zoom: 11,
-        pitch: 60,
-        bearing: 62.4,
-        center: [ 4.8, 52.4]
-    });
-```
-
-### De uitleg:
-
-:information_source: `new mapboxgl.Map({...});` creates a mapbox GL map! 
-
-:information_source: `container: "map-container"` places the map in our `<div id="map-container">` object from the HTML file. 
-
-:information_source: `style: 'mapbox://styles/mapbox/streets-v9'` is the mapbox url for the tiles, style, fonts and Glyphs! . 
-
 :information_source: `hash: true` puts the #location in the URL of our map. With `/zoom/lat/long/angle`. See what happens to the URL of your map when you pan around. 
 
 :information_source: `zoom`,`pitch` , `bearing` and `center` set the starting position of our map when opening it the first time. Now pointing to Amsterdam. 
 
-## Je eigen stijl gebruiken! 
 
-In de vorige stap hebben we bij Mapbox studio ook een eigen stijl gecreerd. Deze gaan we nu bebruiken ipv de standaard mapbox stijl. 
+:arrow_forward: Refresh the file in your browser and you will see your map!
 
-:arrow_forward: Vervang de `style:` url met de url die Mapbox Studio je geeft bij je aangemaakte stijl. 
+Something like this:
+
+![](img/1_mapboxgl_basic_style.png)
+
+
+
+## Use your Mapbox studio hosted style!
+
+In step 1 [[Mapbox Studio]] we created our own styled map. We can also use this instead of the standard supplied Mapbox styles. 
+
+:arrow_forward: Replace the style url with your own style url. 
+
+You can find this url on your Mapbox account under `Share, develop & use` . 
+
+![](img/share.png)
 
 ```js
- mapboxgl.accessToken = 'yourowntoken';
+ mapboxgl.accessToken = '<YourAccess token>';
     var map = new mapboxgl.Map({
         container: 'map-container',
         style: 'mapbox://styles/nieneb/cjg3h8yp80oi82rldxukpu0oi',
@@ -65,16 +190,16 @@ In de vorige stap hebben we bij Mapbox studio ook een eigen stijl gecreerd. Deze
     });
 ```
 
-:arrow_forward: Refresh je browser en zie je eigen kaart! 
+:arrow_forward: Refresh your browser and see your own Mapbox Studio Map! 
 
 
-## Problemen?
+### Problems?
 
-Gebruik de  Web console.
+Use the Web Console. 
 
-:arrow_forward: In your browser when you opened your html
+:arrow_forward: In your browser when you opened your HTML page click with your right mouse button, choose : Inspect Element 
 
-:arrow_forward: Click with your right mouse button, choose : Inspect Element :arrow_forward: Or Press F12
+:arrow_forward: Or Press F12
 
 The `web inspector` shows you the content of your page and the current state of the DOM. DOM stands for Document Object Model and refers to the hierarchical structure of HTML. Web browsers parse the DOM in order to make sense of a page’s content.
 
@@ -88,250 +213,5 @@ The `Console` logs any errors or comments!
 
 Fix your problems! 
 
-:no_entry_sign: [Solution](extra/02_eigen_kaart.html)
 
-
-
-## 1. Basic Vector Tile Map
-[01_basemap.html](01_basemap.html)
-
-Vector tiles do not contain any information about how to visualize them. Therefore we will always need 2 sources when displaying a web map based on vector tiles:
-
-- Data : The vector tiles
-- Styling: JSON formatted style definition. 
-
-The style definition is most commonly supplied in a `JSON` format. Mapbox provides good documentation on the [style specifications](https://www.mapbox.com/mapbox-gl-js/style-spec/)
-
-We will start with the most basic form of using MapboxGL.js using their already provided styles. In order to use the default styles and data we need a Mapbox token. Later on we will use MapboxGL.js without this token, because we will use our own data and styles! 
-
-A default Mapbox style contains all the elements we need for a map:
-
-- Vector Tiles
-- Styling information
-- Fonts and Glyphs
-
-This is how to initialize a basic map:
-
-```js
-var map = new mapboxgl.Map({
-        container: 'map-container',
-        style: 'mapbox://styles/mapbox/streets-v9',
-        hash: true,
-        zoom: 11,
-        pitch: 60,
-        bearing: 62.4,
-        center: [ 4.8, 52.4]
-    });
-```
-
-`new mapboxgl.Map({...});` creates a mapbox GL map! 
-
-`container: "map-container"` places the map in our `<div id="map-container">` object from the HTML file. 
-
-`style: 'mapbox://styles/mapbox/streets-v9'` is the mapbox url for the tiles and style. 
-
-`hash: true` puts the #location in the URL of our map. With `/zoom/lat/long/angle`. See what happens to the URL of your map when you pan around. 
-
-`zoom`,`pitch` , `bearing` and `center` set the starting position of our map when opening it the first time. Now pointing to Amsterdam. 
-
-
-## 2. Making a custom style
-
-[02_custom_map.html](02_custom_map.html) & [02_mystyle.json](02_mystyle.json)
-
-
-We are also free to create our custom style. For this we need to create a separate style JSON file. A Mapbox style spec has the following Root properties:
-
-```js
-
-{
-    "version": 8,
-    "name": "Mapbox Streets",
-    "sprite": "mapbox://sprites/mapbox/streets-v8",
-    "glyphs": "mapbox://fonts/mapbox/{fontstack}/{range}.pbf",
-    "sources": {...},
-    "layers": [...]
-}
-```
-
-The 2 most important for now are the `sources` and the `layers`. The sources tell us where our data is coming from. Vector Tiles or GeoJSON data for example. By setting `layers` we can style every separate layer available in the vector tiles and assigning it colours etc. 
-
-For now we start with 1 source, namely our vector tiles that are hosted by PDOK:
-
-```
-"pdok":{
-    "type": "vector",
-    "tiles":  ["http://geodata.nationaalgeoregister.nl/beta/topotiles/{z}/{x}/{y}.pbf"]
-}
-```
-
-
-Next we can create layers, accordingly on what layers are available in the vector data. The first layer is a background layer with the background fill color white. Then we call a `admin` layer which is available in the vector tiles. We apply a filter to the layer in order to get only the province boundaries. 
-
-```
-"layers":[ 
-        { 
-            "id":  "background",
-            "type": "background",
-            "paint": {
-                "background-color":"#FFFFFF"
-                }
-        },
-        {
-            "id": "admin",
-            "type": "fill",
-            "source": "pdok",
-            "source-layer": "admin",
-            "maxzoom": 22,
-            "minzoom": 0,
-            "filter": ["==", "lod1", "province"],
-            "paint": {
-                "fill-color" :"#54D8CC",
-                "fill-outline-color": "#ffffff"
-            }
-        }
-    ]
-```
-
-We can go on and on with adding layers. Have a look at http://geodata.nationaalgeoregister.nl/beta/topotiles-viewer/styles/achtergrond.json to see a complete styling JSON for getting a map of the Netherlands. 
-
-The only thing we have to do is change the `style` reference in our JavaScript. (and we can delete the Mapbox token)
-
-```js
-var map = new mapboxgl.Map({
-        container: 'map-container',
-        style: '02_mystyle.json',
-        hash: true,
-        zoom: 11,
-        pitch: 60,
-        bearing: 62.4,
-        center: [ 4.8, 52.4]
-    });
-```
-
-## 3. Adding a GeoJSON source
-
-[03_custom_map_geojson.html](03_custom_map_geojson.html) & [03_mystyle.json](03_mystyle.json)
-
-We can add multiple sources to our style spec. Let's add our points. For this we need to run a local server again! 
-
-
-```json
-"aardbeving_points":{
-    "type": "geojson",
-    "data": "http://localhost:8000/data/aardbevingen_NL.geojson"
-}
-```
-
-And define a point layer:
-
-```
-{
-    "id": "aardbeving",
-    "type": "circle",
-    "source": "aardbeving_points",
-    "maxzoom": 22,
-    "minzoom": 0,
-    "paint":{
-        "circle-radius": 5,
-        "circle-color":{
-            "type": "categorical",
-            "property": "TYPE",
-            "stops":[
-                ["ind", "#f3ec9c"],
-                ["tec", "#F5CB5B"]
-            ]
-        }
-    }
-}
-```
-
-
-## 4. Fonts Glyps
-
-[04_custom_map_fonts.html](04_custom_map_fonts.html) & [04_mystyle.json](04_mystyle.json)
-
-In order to add labels we need a font. Fonts have also to be converted to `pbf`, in order to render them with WebGL. Mapbox provides some fonts but then you need the Mapbox token again.
-We add the `glyphs` reference at the top of our style specification. See [04_mystyle.json](04_mystyle.json)
-
-Using Mapbox fonts is possible by adding the glyphs to the style.json:
-
-    "glyphs": "mapbox://fonts/openmaptiles/{fontstack}/{range}.pbf",
-
-If you do not want to depend on the Mapbox token we can use free providers or make our own. For example using fonts from openmaptiles:
-
-    "glyphs": "http://fonts.openmaptiles.org/{fontstack}/{range}.pbf",
-
-Making a font `pbf` range ourself is also possible: https://github.com/mapbox/fontmachine
-
-Now we can add a label layer of type `symbol` :
-
-```json
-{
-            "id": "high_prior_labels",
-            "type": "symbol",
-            "source": "pdok",
-            "source-layer": "label",
-            "maxzoom": 20,
-            "minzoom": 5,
-            "filter": ["==", "z_index", 1000000],
-            "layout": {
-                "visibility": "visible",
-                "symbol-placement": "point",
-                "symbol-avoid-edges" : false,
-                "text-field":"{name}",
-                "text-font": ["Open Sans Regular"],
-                "text-size": 20,
-                "text-max-width": 5,
-                "text-anchor": "center",
-                "text-line-height": 1,
-                "text-justify": "center",
-                "text-padding": 20,
-                "text-allow-overlap": false
-            },
-            "paint":{
-                "text-opacity": 1,
-                "text-color": "#535353"
-            }
-        }
-```
-
-There are a lot of options to style your labels. Have a look at :https://www.mapbox.com/mapbox-gl-js/style-spec#layers-symbol 
-
-The most important is `"text-field" : "{name}"`. This takes the `name` attirubute to assign the label text.
-
-Then `"text-font":"["Open Sans Regular"]` gets the Open Sans font which is available at our glyphs link.
-
-`"text-size"` and `"text-color"` are also very important! 
-
-## 5. Extrusion
-
-A fill-extrusion is only possible on polygons! Therefore our points have to be pre-processed to make it into polygons. This is allready done for you with Qgis buffers. 
-
-The type of layer is `fill-extrusion`:
-
-```
-   {
-            "id": "aardbeving_extrusion",
-            "type": "fill-extrusion",
-            "source": "aardbeving_buffer",
-            "maxzoom": 22,
-            "minzoom": 11,
-            "paint":{
-                "fill-extrusion-height": [
-                        "interpolate",["linear"],["zoom"],
-                        11, ["*", 10, ["get", "DEPTH"]],
-                        15, [ "*", 100 , ["get", "DEPTH"]]
-                ],
-                "fill-extrusion-color":{
-                    "type": "categorical",
-                    "property": "TYPE",
-                    "stops":[
-                        ["ind", "#f3ec9c"],
-                        ["tec", "#F5CB5B"]
-                    ]
-                },
-                "fill-extrusion-opacity": 0.9
-            }
-        },
-```
+:arrow_right: Next Setting up our own style with [[MapboxGL.js Style json]]

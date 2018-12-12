@@ -1,26 +1,34 @@
 # Mapbox studio
 
-Mapbox is dé plek voor vector tiles en gave visualisaties! Maar let op, je moet een account aanmaken en een key gebruiken. Dit is leuk om persoonlijke dingen te maken, maar voor commercieel gebruik moet je gaan betalen. 
+[Mapbox Studio](https://www.mapbox.com/mapbox-studio/) is a good place to start making beautiful cartographic visualisations! 
+You can start using Mapbox Studio for free. But Mapbox Studio is not open source. When hosting a lot of your data on their services or using their service for commercial goals Mapbox has a pricing plan. 
 
+:link: A open source alternative to Mapbox Studio is [Maputnik](https://maputnik.github.io/).
 
-:arrow_forward: Ga naar [https://www.mapbox.com/studio/](https://www.mapbox.com/studio/) en meld je aan!
+Let's start with Mapbox Studio. Just for 10 minutes.
 
-Hulp nodig? > [https://www.mapbox.com/help/studio-manual/](https://www.mapbox.com/help/studio-manual/)
+:arrow_forward: Go to  [https://www.mapbox.com/studio/](https://www.mapbox.com/studio/) and make yourself a Mapbox account.
 
-## Tiles
-:arrow_forward: Ga naar `Tilesets` en voeg `gemeenten2017.geojson` en `aardbevingen.geojson` toe. Je moet alles 2 keer doen.. 
+Now you have yourself a Mapbox Access Token. 
 
-Mapbox gaat nu je geojson omzetten naar een vector tile set. Het kan even duren. Maar na een paar minuten zie je dat je upload is geslaagd. Laten we kijken!
+:link: Need help?  [https://www.mapbox.com/help/studio-manual/](https://www.mapbox.com/help/studio-manual/)
+
+## Datasets & Tilesets
+We will start with uploading our own data.
+
+:arrow_forward:Go to `Tilesets` and add the `gemeenten2017.geojson` and `aardbevingen.geojson` data from the workshop materials. You will have to go through the steps twice. 
+
+Mapbox Studio will now create your vector tile set from the GeoJSON. This can take a few minutes. It will show a pop-up when it is done. 
 
 ![](img/notification.png)
 
-:arrow_forward: Klik op je Gemeenten tile set in de lijst. 
+:arrow_forward: When loaded, click on the `gemeenten` set.  
 
-Nu zie je de details van de set die je gecreerd hebt: 
+You will see a overview of the dataset we just created:
 
 ![](img/details.png)
 
-En de details van de laag die in de tegels zit, met de attributen:
+The details show the attributes available in your tileset. 
 
 ![](img/layer_details.png)
 
@@ -32,53 +40,59 @@ En de details van de laag die in de tegels zit, met de attributen:
 
 ## Style
 
-Nu moeten we data nog stylen! 
+Let's style our data. 
 
-:arrow_forward: Ga naar `Styles` en creeer een nieuwe stijl. 
+:arrow_forward: Go to `Styles` and create a new style. Start with a blank one or a already existing one. 
 
-Basseer deze op een lege stijl of een bestaande stijl. In Mapbox Studio is alle Open Street Map data ook beschikbaar. 
+Mapbox Studio provides you with a few ready to go styles to get you started. The data behind this is Open Street Map data.  
 
-Ik heb gekozen voor een lege stijl:
+
+I choose an empty style:
 
 ![](img/new_style.png)
 
-:arrow_forward: Voeg de lagen toe. 1 voor de gemeenten en 1 voor de aardbevingen. 
+:arrow_forward: Add your Tilesets to the map. 1 for the municipalities and 1 for the earthquakes. 
 
-Let op, de geometrien van de gemeenten zijn polygonen, de aardbevingen zijn punten. Geef ze een kleurtjes. 
+Note, the geometries of the municipalites are polygons, the earthquakes are points. Give them some color too. 
 
-:arrow_forward: Zet je positie op Nederland! Anders zien we niks!
+:arrow_forward: Change the map view to the Netherlands. 
 
 ![](img/map_position.png)
 
-:arrow_forward: Maak nu je eigen mooie stijl. (5 min)
+:arrow_forward: Spend some minutes on creating a nice style.
 
-Voeg wat meer OSM lagen toe. 
-Voeg labels toe. 
+You can add some OSM layers, labels. Just explore the posibilities of Mapbox Studio. 
 
-Speel even met de opties in Mapbox Studio maar we gaan hier niet te veel mee doen.
+## Terms
+
+A *Tileset* is the same as *Vector Tile* source. Here we created a Vector Tile set with just 1 data layer. Later we will use Vector Tile Sets which contain multiple layers, like roads, landuse, water. These *Data Layers* in the Vector Tiles contain geometries and attributes.  
+A *Style Layer* is a layer that is visualized on your map. We can style data layers multiple times. So one Data Layer can create multiple Style Layers. Like road_fill, road 
 
 ## Publish! Share Develop use
 
-Als je de stijl af hebt kun je er vanalles mee doen! 
-Het makkelijkste is om de stijl te publiceren. 
+When you finish your style we can move on to the next step, to actually publish your map! 
 
-:arrow_forward: Ga nu naar `Styles` en dan naar het `Menu` van de stijl die je wilt gebruiken. klik op > `Share, develop & use` . 
+:arrow_forward: Go to the `Styles` tab and then click on the `Menu` of the style you want to publish. 
+
+:arrow_forward: Click on  > `Share, develop & use` . 
 
 ![](img/share.png)
 
-Mapbox geeft je hier verschillende opties om je stijl verder te gebruiken. Zo krijg je bij `Share` een werkende Url zodat je jouw kaart met iedereen kan delen!
+Here are all the options to publish and develop your map further. 
 
-:arrow_forward: Kopieeer en plak deze Url in je browser. 
+The section `Share` gives you a url with a full working map. All hosted by Mapbox. 
 
-Mijn url:
+:arrow_forward: Open the Share Url in your browser. 
 
-    https://api.mapbox.com/styles/v1/nieneb/cjg3h8yp80oi82rldxukpu0oi.html?fresh=true&title=true&access_token=pk.eyJ1IjoibmllbmViIiwiYSI6IlR6NWEzdmMifQ.dRVGdAluvTb9EIXVBREbzw#7.5/52.885332/6.282427/2
+My map url:
+
+    https://api.mapbox.com/styles/v1/nieneb/cjg3h8yp80oi82rldxukpu0oi.html?fresh=true&title=true&access_token=<AccesToken>#7.5/52.885332/6.282427/2
 
 
-Bij `Develop with this style` krijg je lijnen code die we ook gaan gebruiken met Mapbox-GL.js library.  
+At the section `Develop with this style`  there are lines of code which we will be using in the next step; Mapbox-GL.js library.  
+So leave this page open for reference in the next steps. 
 
-In de volgende stap gaan we een basis web pagina met kaart maken. Laten we dus beginnen met onze eigen applicatie te bouwen!
- 
 ![](img/mapboxgljs.png)
 
-:arrow_forward: We gaan naar stap 2!
+
+:arrow_right: Let's go to step 2 [[MapboxGL js deel 1]]! 

@@ -1,13 +1,8 @@
-# Welcome to the mgi_workshop into Vector Tiles!
-## The future of web GIS 
-
-
+# Welcome to the MGI Workshop into Vector Tiles! The future of Web Maps! 
 
 ## Presentation
 
-This workshop will start with a [presentation](https://nieneb.github.io/Webmapping_for_beginners/) to introduce the basic concepts that are needed to do this workshop. 
-We will start with a [presentation](https://maptime-ams.github.io/vector-tiles-workshop/)
-
+This workshop will start with a [presentation](https://nieneb.github.io/mgi_workshop/) to introduce the basic concepts that are needed to do this workshop.
 
 ## Workshop Description
 
@@ -21,69 +16,54 @@ Voor gevorderden zijn er voorbeelden om vanuit PostGIS je eigen data te serveren
 
 ## Short outline of the workshop
 
+1. Try out [[Mapbox Studio]]
+Upload your own data and style this in the browser. 
 
-In the [workshop](https://github.com/maptime-ams/vector-tiles-workshop/wiki) we will give you:
+2. Develop your own web map [[mapboxGL js part 1]]
+Set-up your own web map with HTML, CSS and JS. We will use the MapboxGL JavaScript library and import the map you made in the previous step with [[Mapbox Studio]]
 
-- a full code example of how to make a map with the Mapbox GL js library
-- a endpoint where to find your tiles 
-- a standard style for you to edit
+3. Make your own custom style. [[MapboxGL js part 2]]
+Get loose from Mapbox and remove your access token to use the library at it fullest power with your own custom style! 
 
-Optional: 
+4. Get familiair with Fonts, Extrusion and even some JavaScript interaction in [[MapboxGL js part 3]]
 
-- How to make your own vector tiles
-- How to donwload OSM vector tiles
+## At the end of the workshop you will be able to:
 
-Werk met de bestanden:
-
-* [basemap.html](basemap.html)
-* [mijn_stijl.json](mijn_stijl.json)
-
-Bouw deze bestanden uit met de opdrachten tot het eind resultaat. Tussentijdse oplossingen staan in de map [extra](extra). Kom je er niet uit, kopieer dan de delen uit de oplossingen naar je eigen bestanden. 
-
-De data om mee te werken staan in de map [cursusdata](../cursusdata).
-
-**1. Mapbox Studio proberen.**
-
-Probeer kort Mapbox Studio uit. Upload de gemeente data en aardbeving data. 
-Publiceer je stijl en open het in de browser. 
-
-* [01_mabox_studio.pdf](01_mabox_studio.pdf)
-
-**2. Basis kaart zelf ontwikkelen (tekst editor + browser)**
-
-Zet je basiskaart op met `html`, `css` en `js` . We gebruiken Mapbox stijlen en de stijl die je gemaakt hebt met Mapbox Studio.
-
-* [02_mapbox_gl_js.pdf](02_mapbox_gl_js.pdf)
-* [basemap.html](basemap.html)
-
-**3. Eigen data toevoegen (gemeenten + aardbevingen geojson) &  Vector tile bron gebruiken.**
-
-Zet een custom stijl op als `json` en probeer hierin  verschillende bronnen en lagen toe te voegen. GeoJson, Vector Tile bronnen. 
-
-* [03_custom_stijl.pdf](03_custom_stijl.pdf)
-* [basemap.html](basemap.html)
-* [mijn_stijl.json](mijn_stijl.json)
-
-**4. Fonts, Extrusion Interactie!** 
-
-Breidt je stijl uit met labels, interactie en extrusie. Maak er een mooie kaart van!
-
-* [04_fonts_extrusie_interactie.pdf](04_fonts_extrusie_interactie.pdf)
-* [basemap.html](basemap.html)
-* [mijn_stijl.json](mijn_stijl.json)
-
+* Style a simple map in Mapbox Studio.
+* Make a custom map with MapboxGL.js.
+* Style vector tiles from PDOK with your own style.json according to the  [Mapbox Style Specification](https://www.mapbox.com/mapbox-gl-js/style-spec/).
 
 ## Goal 
 
 At the end of this workshop, you will have your own web page with an interactive map based on vector tiles! Custom styled by yourself! Your web page will be hosted on Github, so you can immediately share your progress of the day with all your family and friends!
 
-At the end of the workshop you will be able to:
 
-    Een vector tile web map vormgeven met Mapbox studio.
-    Een kaart-viewer voor vector tiles opzetten met MapboxGL.js
-    Openbare vector tiles vormgeven en tonen met een style.json bestand volgens de Mapbox Style Specification.
-    Eigen vector tiles maken en publiceren met Openmaptiles, Tegola of T-rex.
-    Eigen sprites en glyphs ontwikkelen.
+### Beginners
+
+You need to know a little about: HTML, CSS & JS. 
+
+:link: If you are not that comfortable with HTML, CSS and JavaScript yet, this [Making a Web page](https://github.com/NieneB/Webmapping_for_beginners/wiki/Making-a-web-page) tutorial will help you along!
+
+:link: Or do some online courses like the ones on [Code Academy](https://www.codecademy.com/)
+
+Next you need a computer with:
+
+* a web browser, like Firefox, Chrome or Safari.
+* a proper text editor, like [Visual Studio Code](https://code.visualstudio.com/) , [Nodepad ++](https://notepad-plus-plus.org/download/v7.6.html), [SublimeText](http://www.sublimetext.com/) or [Brackets](http://brackets.io/) with [Syntax Highlighting](https://en.wikipedia.org/wiki/Syntax_highlighting).
+* Internet
+
+>### Syntax Highlighting
+>
+> Syntax highlighting is a feature of text editors that are used for programming, scripting, or mark-up languages, such as HTML. It displays text, especially source code, in different colours and fonts according to the category of terms to make them more visually distinct. Highlighting does not affect the meaning of the text itself; it is intended only for human readers.
+
+### Advanced
+
+You need your own laptop with:
+
+* everything from the beginners course
+* `Docker`
+* `NodeJS/NPM`
+* *Optional*: your own data in `PostGIS` or as `GeoPackage`
 
 
 ## How does this tutorial work?

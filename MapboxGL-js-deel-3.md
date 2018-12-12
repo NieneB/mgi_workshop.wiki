@@ -1,13 +1,17 @@
 # Fonts, Extrusions en interactie! 
 
-Nu de gave dingen! 
+What makes MapboxGL.js so cool is that you can add a lot of interaction and styling flexibility to the map. 
+Here we will introduce some extra concepts and tricks. 
+
+[[Glyps & Fonts]]
 
 
-## Fonts
+## Glyphs & Fonts
 
-In order to add labels we need a font. Fonts have also to be converted to `pbf`, in order to render them with WebGL. Mapbox provides some fonts but then you need the Mapbox token again.
+
+In order to add labels we need a font. Fonts have also to be converted to `pbf`, in order to render them with WebGL, these are called Glyphs. Mapbox provides some fonts glyphs but then there are also some open source alternatives and of course we can host them ourselves. (see Advanced [[Glyps]], [[Fonts]])
+
 We add the `glyphs` reference at the top of our style specification. 
-
 
 ```js
 {
@@ -30,7 +34,7 @@ If you do not want to depend on the Mapbox token we can use free providers or ma
 
     "glyphs": "http://fonts.openmaptiles.org/{fontstack}/{range}.pbf",
 
-Making a font `pbf` range ourself is also possible: https://github.com/mapbox/fontmachine
+In the advanced tutorial [[Glyphs]] you can learn how to transform you own font to pbf range. 
 
 Now we can add a label layer of type `symbol` :
 
@@ -72,50 +76,135 @@ Then `"text-font":"["Open Sans Regular"]` gets the Open Sans font which is avail
 
 `"text-size"` and `"text-color"` are also very important! 
 
-:arrow_forward: Voeg labels toe aan je kaart! We gebruiken de PDOK bron hiervoor. https://github.com/PDOK/vectortiles-bgt-brt kan je vinden in welke laag de labels zitten.
+:arrow_forward: Add labels to your map! Use the PDOK labels. In the [PDOK vector Tile Documentation](https://github.com/PDOK/vectortiles-bgt-brt) you can find the layer name. 
 
-:no_entry_sign: [Solution](extra/05_mystyle.json)
 
-##  Extrusion
+### Glyph sources:
 
-A fill-extrusion is only possible on polygons! Therefore our points have to be pre-processed to make it into polygons. This is allready done for you with Qgis buffers. 
+[Mapbox Fonts]()
 
-The type of layer is `fill-extrusion`:
+    "glyphs": "mapbox://fonts/openmaptiles/{fontstack}/{range}.pbf",
+
+[Open map tiles Glyphs](https://github.com/openmaptiles/fonts)
+
+    "glyphs": "http://fonts.openmaptiles.org/{fontstack}/{range}.pbf",
+
+    "glyphs" : "https://free.tilehosting.com/fonts/{fontstack}/{range}.pbf?key={key}"
+
+[Maptiler](https://cloud.maptiler.com/maps/basic/)
+
+    "glyphs" : "https://maps.tilehosting.com/fonts/{fontstack}/{range}.pbf.pict?key=ownkey"
+
+
+## Sprites & Icons
+
+A sprite is a single image containing all icons included in a style. Sprites are often used in web development and even video games to improve performance. By combining lots of small images into a single image (sprite), you can reduce the number of requests needed to fetch all the images, improving performance and making your map faster.
+
+:link: https://www.mapbox.com/help/define-sprite/
+:link: https://www.mapbox.com/mapbox-gl-js/style-spec/#sprite
+
+Your style requires the image sprites used for patterns and icons.
+
+    "sprite": "http://openmaptiles.org/sprites/"
+
+The link contains 2 files:
+
+* a png file with the images
+* a json file with the x and y location and reference name to the images. 
+
+The 2 files have the same file name. 
+
+Example of an icon in the `json` file: 
 
 ```
-   {
-            "id": "aardbeving_extrusion",
-            "type": "fill-extrusion",
-            "source": "aardbeving_buffer",
-            "maxzoom": 22,
-            "minzoom": 11,
-            "paint":{
-                "fill-extrusion-height": [
-                        "interpolate",["linear"],["zoom"],
-                        11, ["*", 10, ["get", "DEPTH"]],
-                        15, [ "*", 100 , ["get", "DEPTH"]]
+"airport-15": {
+  "width": 42,
+  "height": 42,
+  "x": 76,
+  "y": 300,
+  "pixelRatio": 2,
+  "visible": true
+}
+```
+This means that you can reference an icon by name, such as "airport-15", and our map renderer will reference the JSON file to get data about the icon and then only show the sprite at that specific icon.
+
+In order to create your own sprites and self-host them via HTTP, you need to use the spritezero-cli. See the advanced [[Sprite]] tutorial to make them yourself. 
+
+For now we can use the OpenMaptile sprites. If you have a look at the
+[Openmaptiles Github](https://github.com/openmaptiles/klokantech-basic-gl-style) you can find the available icons and their reference name. 
+
+Use this sprite source in your `style.json`: 
+
+    "sprite": "https://openmaptiles.github.io/klokantech-basic-gl-style/sprite"
+
+
+To make a icon in your map we need a layer with type `symbol`:
+
+ ```json
+ {
+            "id": "poi-park",
+            "type": "symbol",
+            "source": "oms",
+            "source-layer": "poi",
+            "minzoom": 15,
+            "filter": [
+                "all",
+                [
+                    "==",
+                    "$type",
+                    "Point"
                 ],
-                "fill-extrusion-color":{
-                    "type": "categorical",
-                    "property": "TYPE",
-                    "stops":[
-                        ["ind", "#f3ec9c"],
-                        ["tec", "#F5CB5B"]
-                    ]
-                },
-                "fill-extrusion-opacity": 0.9
+                [
+                    "in",
+                    "subclass",
+                    "park",
+                    "playground"
+                ]
+            ],
+            "layout": {
+                "icon-image": "playground_11",
+                "text-padding": 2,
+                "text-font": [
+                    "Lato"
+                ],
+                "text-anchor": "center",
+                "text-field":"{name}",
+                "text-offset": [
+                    0,
+                    0.6
+                ],
+                "text-size": 12,
+                "text-max-width": 9
+            },
+            "paint": {
+                "text-halo-blur": 0.5,
+                "text-color": "#79906c",
+                "text-halo-width": 1,
+                "text-halo-color": "#ffffff"
             }
         },
 ```
+:information_source: In the `layout` we specify the `"icon-image"` to use. This is the reference name that is defined in the sprite.json file. 
 
-:arrow_forward: Probeer 1 of meer lagen te in 3D te krijgen! (extrusion == 2,5D )
 
-:no_entry_sign: [ Solution](extra/06_mystyle.json)
+### Sprite sources:
 
-## Interactie
-Het leuke van zelf een kaart ontwikkelen is dat we de hele applicatie kunnen uitbouwen met JavaScript. Dit geeft je heel veel vrijheid met de interactiviteit. Je kan ook andere libraries gebruiken zoals D3.js en deze samen combineren. Denk aan grafieken, pop-ups, interactieve side panels, scroll stories etc. 
+[Openmaptiles](https://github.com/openmaptiles/klokantech-basic-gl-style)
 
-Laten we een simpele muis actie toevoegen met Javascript
+    "sprite": "https://openmaptiles.github.io/klokantech-basic-gl-style/sprite"
+
+[Maptiler](https://cloud.maptiler.com/maps/basic/)
+
+    "sprite": "https://maps.tilehosting.com/styles/basic/sprite"
+
+
+
+
+## Interaction
+
+The best part about developing your own map is we can add our own JavaScript interaction. This gives you a lot of freedom with the interactivity and the possibilities to extent your application with other libraries, like D3.js. Think about graphs, pop-ups, side panels, scroll stories. 
+
+Let's start with adding a simple mouse move action! 
 
 ```js
  //Adding hover effect
@@ -130,11 +219,10 @@ Laten we een simpele muis actie toevoegen met Javascript
     });
 ```
 
-:arrow_forward: Voeg dit toe in `basemap.html` tussen de ` <script> </script> ` tags, na het maken van het `map` object. 
+:arrow_forward: Add this code to your `main.js` JavaScript file.
 
-:no_entry_sign: [Solution html](extra/07_interactie.html)
 
-In Stijl bestand een laag toevoegen. De laag heeft een leeg filter. Dus het laat niets zien. totdat de javascript het filter aanpast op een muis beweging! 
+We need an extra layer in the `style.json`. We make the layer with an empty filter. So it does not show up on the map on initialization. With the `mousemove` event we can change the filter so the layer is rendered.  
 
 ```json
  {
@@ -151,21 +239,47 @@ In Stijl bestand een laag toevoegen. De laag heeft een leeg filter. Dus het laat
 },
 ```
 
-:arrow_forward: Voeg dit toe in `mijnstijl.json` 
+:arrow_forward: Add this to the `style.json` 
 
-:no_entry_sign: [Solution json](extra/07_mystyle.json)
+When you refresh your browser the Admin layer will change color on your mouse movement! 
 
-## Maak een mooie kaart!
+## Get feature information in pop-up
 
-Verander de map settings zodat je een mooi beeld krijgt.
-Werk aan de kleuren, de extrusion.
+We can also see attribute information about a feature on a mouse click. 
 
-Kijk of je je eigen filters kan toe voegen. 
+:arrow_forward: Add the following code to your JavaScript and change the `layer-name` to the layer you want to query. 
 
-Gebruik de data van PDOK! Kijk voor inspiratie hier eens [inspiratie](extra/inspiratie.json)
+```js
+    // Get polygon infromation
+    map.on('click', 'layer-name', function (e) {
+    console.log(e.features[0]);
+    new mapboxgl.Popup()
+        .setLngLat(e.lngLat)
+        .setHTML(e.features[0].properties)
+        .addTo(map);
 
-En gebruik de Mapbox Style Spec!! 
+    });
+```
 
-https://www.mapbox.com/mapbox-gl-js/style-spec/ 
+:arrow_forward: Refresh your browser. Does the pop-up show up when you click on a feature? 
 
-er staan ook veel voorbeelden. https://www.mapbox.com/mapbox-gl-js/example/simple-map/
+:information_source: The `console.log` statement logs the first `feature` of the clicked object `e`. :arrow_forward: Check your console logs for any errors or information about the feature. See if you can change the pop-up properties so it shows the information you want to see about object `e`. 
+
+
+On the Mapbox Example page there are more JavaScript interaction examples to find! Check out these:
+
+- https://www.mapbox.com/mapbox-gl-js/example/hover-styles/
+- https://www.mapbox.com/mapbox-gl-js/example/center-on-symbol/
+- https://www.mapbox.com/mapbox-gl-js/example/using-box-queryrenderedfeatures/
+
+
+##  WebGL support
+
+Do you want a pop-up when someone opens you application and does not have WebGL support? Add the following code to your JavaSript file:
+
+```js
+    // Check for Mapbox gl support:
+    if (!mapboxgl.supported()) {
+        alert('Your browser does not support Mapbox GL');
+    };
+```
