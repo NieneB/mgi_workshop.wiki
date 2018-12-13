@@ -1,12 +1,12 @@
 # Hosting on Github
 
-:arrow_forward: Head over to GitHub.com and create a [new repository](https://github.com/new) name it: `Foss4gNLVectorMap`
+:arrow_forward: Head over to GitHub.com and create a [new repository](https://github.com/new) name it: `MGIVectorMap`
 
 ![](https://github.com/NieneB/Webmapping_for_beginners/wiki/img/create_repro.png)
 
 :arrow_forward: Give your repository a nice description. Like:
 
-	My First Vector Tile Map in Mapbox GL JS made during Foss4gNL
+	My First Vector Tile Map in Mapbox GL JS made during the MGI alumni day
 
 :arrow_forward: Setting: `Public`
 
@@ -64,11 +64,10 @@ Let's edit our README.md in the browser to customize it!
 
 ### Now share your link with everyone!
 
-:arrow_forward: Got to https://github.com/NieneB/foss4gNL_vector_tiles/
+:arrow_forward: E-mail your link to `niene at webmapper.net`
 
-:arrow_forward: Got to the tab `Issues` and create `New issue`
-
-In the issue, please copy the link to your map, your name and some nice comments. So we can collect all the maps made today! 
+Send me the link to your map, your name and some nice comments, tips and tops on this workshop.
+I will make an overview of all the maps made today! 
 
 :arrow_forward: Now share your link with all your family and friends! 
 
