@@ -1,12 +1,12 @@
 # Hosting on Github
 
-:arrow_forward: Head over to GitHub.com and create a [new repository](https://github.com/new) name it: `MaptimeAmsVectorMap`
+:arrow_forward: Head over to GitHub.com and create a [new repository](https://github.com/new) name it: `Foss4gNLVectorMap`
 
 ![](https://github.com/NieneB/Webmapping_for_beginners/wiki/img/create_repro.png)
 
 :arrow_forward: Give your repository a nice description. Like:
 
-	My First Vector Tile Map in Mapbox GL JS made during Maptime Amsterdam
+	My First Vector Tile Map in Mapbox GL JS made during Foss4gNL
 
 :arrow_forward: Setting: `Public`
 
@@ -18,7 +18,7 @@ Now we have our own repository!
 
 ### Uploading files
 
-:arrow_forward:. Upload all the files you need for your map. 
+:arrow_forward: Upload all the files you need for your map. 
 
 - index.html
 - main.css
@@ -39,7 +39,7 @@ GitHub has this awesome trick! If we change our main branch to a GitHub Pages br
 Fire up a browser and go to http://username.github.io/repository.
 Change the user-name in the link to your own GitHub user name and the repository to your repository name! 
 
-Read more about it here:  https://pages.github.com/
+:link: Read more about it here:  https://pages.github.com/
 
 ### Editing the README.md
 
@@ -62,9 +62,9 @@ Let's edit our README.md in the browser to customize it!
 
 :arrow_forward: Commit changes. 
 
-### Now share your link with Maptime Amsterdam
+### Now share your link with everyone!
 
-:arrow_forward: Got to https://github.com/maptime-ams/vector-tiles-workshop 
+:arrow_forward: Got to https://github.com/NieneB/foss4gNL_vector_tiles/
 
 :arrow_forward: Got to the tab `Issues` and create `New issue`
 
@@ -72,8 +72,8 @@ In the issue, please copy the link to your map, your name and some nice comments
 
 :arrow_forward: Now share your link with all your family and friends! 
 
-**This was it!** Thank you for joining Maptime Amsterdam.
-If you want to learn more, check out the [[optional]] parts and the [[Interesting links]]! 
+**This was it!** Thank you for joining this workshop.
+If you want to learn more, check out the [[Advanced]] parts and the [[Interesting links]]! 
 
 Keep mapping!
 
