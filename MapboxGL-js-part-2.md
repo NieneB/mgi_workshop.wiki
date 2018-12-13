@@ -137,21 +137,8 @@ Change your map settings so you get a nice view. Change colors, add extrusions a
 
 :link: Use and copy some inspiration from [this complete style.json](http://geodata.nationaalgeoregister.nl/beta/topotiles-viewer/styles/achtergrond.json)
 
+![pdok tiles 1](https://github.com/PDOK/vectortiles-bgt-brt/raw/master/img/schema_1.png)
 ![pdok tiles](https://raw.githubusercontent.com/PDOK/vectortiles-bgt-brt/master/img/schema_2.png)
-
-Think about 
-
-* Color
-* Typography
-* Icons
-* Texture
-
-But also about:
-
-* Hierarchy
-* Scale 
-* Density
-* Zoom levels
 
 For inspiration:
 :link: Have a look at https://www.mapbox.com/resources/guide-to-map-design-part-1.pdf
@@ -162,6 +149,8 @@ For inspiration:
 * The labels placing priority is also dependend on the layer order. Layers at the top have less drawing priority, layers at the bottom of the file have more drawing priority!  
 * Is your map slow? Check out :link: [Improve the performance of your MapboxGL map](https://www.mapbox.com/help/mapbox-gl-js-performance/)
 * Using a lot a fill-extrusions will also make your map slow. 
+
+![creative](https://media.giphy.com/media/3oEduXdm2gjnrsJBOo/giphy.gif)
 
 In [[MapboxGL js part 3]] we give you more information about the possibilities of styling the map and interaction on the map
 
