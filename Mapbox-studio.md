@@ -95,4 +95,4 @@ So leave this page open for reference in the next steps.
 ![](img/mapboxgljs.png)
 
 
-:arrow_right: Let's go to step 2 [[MapboxGL js deel 1]]! 
+:arrow_right: Let's go to step 2 [[MapboxGL js part 1]]! 

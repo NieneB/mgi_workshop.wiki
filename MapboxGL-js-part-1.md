@@ -214,4 +214,4 @@ The `Console` logs any errors or comments!
 Fix your problems! 
 
 
-:arrow_right: Next Setting up our own style with [[MapboxGL.js Style json]]
+:arrow_right: Next Setting up our own style with [[MapboxGL js part 2]]
