@@ -137,6 +137,8 @@ Change your map settings so you get a nice view. Change colors, add extrusions a
 
 :link: Use and copy some inspiration from [this complete style.json](http://geodata.nationaalgeoregister.nl/beta/topotiles-viewer/styles/achtergrond.json)
 
+![pdok tiles](https://raw.githubusercontent.com/PDOK/vectortiles-bgt-brt/master/img/schema_2.png)
+
 Think about 
 
 * Color
@@ -171,4 +173,5 @@ In [[MapboxGL js part 3]] we give you more information about the possibilities o
 * Sprites & Icons
 
 :arrow_right: Go to the next step [[MapboxGL js part 3]] for more advanced mapping!
+
 :arrow_right: When you are happy with your map go put it online with [[hosting on github]]! 
