@@ -27,11 +27,13 @@ Get loose from Mapbox and remove your access token to use the library at it full
 
 4. Get familiair with Fonts, Extrusion and even some JavaScript interaction in [[MapboxGL js part 3]]
 
+5. Put your map online so you can show your results with the world! 
+
 ## At the end of the workshop you will be able to:
 
 * Style a simple map in Mapbox Studio.
 * Make a custom map with MapboxGL.js.
-* Style vector tiles from PDOK with your own style.json according to the  [Mapbox Style Specification](https://www.mapbox.com/mapbox-gl-js/style-spec/).
+* Style vector tiles from PDOK according to the  [Mapbox Style Specification](https://www.mapbox.com/mapbox-gl-js/style-spec/).
 
 ## Goal 
 

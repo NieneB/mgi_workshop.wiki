@@ -16,7 +16,7 @@ Now you have yourself a Mapbox Access Token.
 ## Datasets & Tilesets
 We will start with uploading our own data.
 
-:arrow_forward:Go to `Tilesets` and add the `gemeenten2017.geojson` and `aardbevingen.geojson` data from the workshop materials. You will have to go through the steps twice. 
+:arrow_forward:Go to `Tilesets` and add the `gemeenten2017.geojson` data from the workshop materials. 
 
 Mapbox Studio will now create your vector tile set from the GeoJSON. This can take a few minutes. It will show a pop-up when it is done. 
 
@@ -51,9 +51,9 @@ I choose an empty style:
 
 ![](img/new_style.png)
 
-:arrow_forward: Add your Tilesets to the map. 1 for the municipalities and 1 for the earthquakes. 
+:arrow_forward: Add your Tilesets to the map.
 
-Note, the geometries of the municipalites are polygons, the earthquakes are points. Give them some color too. 
+Note, the geometries of the municipalities are polygons. Give them some color too. 
 
 :arrow_forward: Change the map view to the Netherlands. 
 
@@ -61,7 +61,7 @@ Note, the geometries of the municipalites are polygons, the earthquakes are poin
 
 :arrow_forward: Spend some minutes on creating a nice style.
 
-You can add some OSM layers, labels. Just explore the posibilities of Mapbox Studio. 
+You can add some OSM layers, labels. Just explore the possibilities of Mapbox Studio. 
 
 ## Terms
 
@@ -89,10 +89,10 @@ My map url:
     https://api.mapbox.com/styles/v1/nieneb/cjg3h8yp80oi82rldxukpu0oi.html?fresh=true&title=true&access_token=<AccesToken>#7.5/52.885332/6.282427/2
 
 
-At the section `Develop with this style`  there are lines of code which we will be using in the next step; Mapbox-GL.js library.  
-So leave this page open for reference in the next steps. 
+At the section `Develop with this style`  there are lines of code which we will be using in the next step [[MapboxGL js part 1]]with the Mapbox-GL.js library.
+
+:arrow_forward: So leave this page open for reference in the next steps. 
 
 ![](img/mapboxgljs.png)
-
 
 :arrow_right: Let's go to step 1 to set-up our own web map in [[MapboxGL js part 1]]! 

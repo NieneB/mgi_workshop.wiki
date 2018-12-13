@@ -20,10 +20,10 @@ Here we will make our own style.json.
 
 The map style itself is written as rules which define its visual appearance using the Mapbox GL Style Specification. It specifies:
 
-* What data to draw [Sources](#sources)
-* What order to draw the data in. [Layers](#layers)
-* How to style the data when drawing it. [Layers](#layers)
-* Which fonts and icons to use. [Glyphs & Fonts](#glyps--fonts),   [Sprites & Icons](#sprites--icons)
+* What data to draw: [Sources](#sources)
+* What order to draw the data in: [Layers](#layers)
+* How to style the data when drawing it: [Layers](#layers)
+* Which fonts and icons to use: [Glyphs & Fonts](#glyps--fonts),   [Sprites & Icons](#sprites--icons)
 
 This is the basics of a style.json:  
 
@@ -39,8 +39,6 @@ This is the basics of a style.json:
 ```
 
 The 2 most important for now are the `sources` and the `layers`. The sources tell us where our data is coming from. Vector Tiles or GeoJSON data for example. By setting `layers` we can style every separate layer available in the vector tiles and assigning it colours etc. 
-
-:arrow_forward: Have a look at this file [style.json](https://github.com/NieneB/foss4gNL_vector_tiles/blob/master/workshop_materials/style.json) in the text editor. 
 
 In order to use this we need to add the style file to the JavaScript map definition, instead of the mapbox url. We can also remove the access token now. 
 
@@ -135,6 +133,10 @@ Change your map settings so you get a nice view. Change colors, add extrusions a
 
 :link: Mapbox also provides a lot of examples: https://www.mapbox.com/mapbox-gl-js/example/simple-map/
 
+:link: and use the  [PDOK Vector Tile documentation](https://github.com/PDOK/vectortiles-bgt-brt ) on how the vector tile set is build up.
+
+:link: Use and copy some inspiration from [this complete style.json](http://geodata.nationaalgeoregister.nl/beta/topotiles-viewer/styles/achtergrond.json)
+
 Think about 
 
 * Color
@@ -152,20 +154,6 @@ But also about:
 For inspiration:
 :link: Have a look at https://www.mapbox.com/resources/guide-to-map-design-part-1.pdf
 
-From here on the steps do not contain any specific action but are just an explanation about the possibilities in the style.json. You can use these to create your own map.
-
-* [WebGL support](#webgl-support)
-* [Glyphs & Fonts](#glyps--fonts)
-* [Sprites & Icons](#sprites--icons)
-* [Fill-extrusion](#fill-extrusion)
-* [Interaction](#interaction)
-* [Styling tips](#some-styling-tips)
-* [Other sources to use](#other-tile-sources)
-
-
-:link: https://www.mapbox.com/help/glossary/    
-
-
 ## Some styling tips.
 
 * The order of the layers in your `style.json` is the order of drawing. So first defined layer, "background", is drawn first, the next layer is drawn on top, etc. 
@@ -173,151 +161,14 @@ From here on the steps do not contain any specific action but are just an explan
 * Is your map slow? Check out :link: [Improve the performance of your MapboxGL map](https://www.mapbox.com/help/mapbox-gl-js-performance/)
 * Using a lot a fill-extrusions will also make your map slow. 
 
- 
-When you are happy with your map design, let's go and publish it online! 
+In [[MapboxGL js part 3]] we give you more information about the possibilities of styling the map and interaction on the map
 
+* Adding multiple sources
+* Fill-extrusion
+* Interaction
+* WebGL support
+* Glyphs & Fonts
+* Sprites & Icons
 
-:arrow_right: Go to the next step [[hosting on github]]! 
-
-
-
-
-##  Fill-Extrusion
-
-Do you want this cool 3D effect? This is called `fill-extrusion`.
-
-A fill-extrusion is only possible on polygons! 
-
-The type of layer is `fill-extrusion`:
-
-```
-   {
-            "id": "aardbeving_extrusion",
-            "type": "fill-extrusion",
-            "source": "aardbeving_buffer",
-            "maxzoom": 22,
-            "minzoom": 11,
-            "paint":{
-                "fill-extrusion-height": [
-                        "interpolate",["linear"],["zoom"],
-                        11, ["*", 10, ["get", "DEPTH"]],
-                        15, [ "*", 100 , ["get", "DEPTH"]]
-                ],
-                "fill-extrusion-color":{
-                    "type": "categorical",
-                    "property": "TYPE",
-                    "stops":[
-                        ["ind", "#f3ec9c"],
-                        ["tec", "#F5CB5B"]
-                    ]
-                },
-                "fill-extrusion-opacity": 0.9
-            }
-        },
-```
-
-:arrow_forward: Try to get one or more layers in fill-extrusion. (extrusion == 2,5D )
-
-## Add another source
-
-It is possible to add multiple sources to your style.json. This can be another tile source or a GeoJSON for example. 
-
-
-### Tile Source
-
-### Adding a GeoJSON
-
-We can add multiple sources to our style spec. Let's add our points from the GeoJSON. 
-
-```json
-"aardbeving_points":{
-    "type": "geojson",
-    "data": "../cursusdata/aardbevingen_NL.geojson"
-}
-```
-:arrow_forward: Add the source to the `style.json` 
-
-And define a point layer:
-
-```
-{
-    "id": "aardbeving",
-    "type": "circle",
-    "source": "aardbeving_points",
-    "maxzoom": 22,
-    "minzoom": 0,
-    "paint":{
-        "circle-radius": 5,
-        "circle-color":{
-            "type": "categorical",
-            "property": "TYPE",
-            "stops":[
-                ["ind", "#f3ec9c"],
-                ["tec", "#F5CB5B"]
-            ]
-        }
-    }
-}
-```
-
-###  Slow?
-
-Adding a lot of GeoJSON's makes the map slow.. Therefore Vector Tiles are so important!
-
-
-
-## PDOK 
-
-BGT en BRT data. 
-
-https://github.com/PDOK/vectortiles-bgt-brt
-
-https://forum.pdok.nl/t/vector-tiles-brt-en-bgt-via-pdok/1103/12
-
-```
-http://geodata.nationaalgeoregister.nl/beta/topotiles/{z}/{x}/{y}.pbf
-```
-
-## Amsterdam
-
-https://api.data.amsterdam.nl/api/
-
-https://github.com/maptime-ams/vector-tiles-workshop/blob/master/Workshop_Materials/Amsterdam/main.js
-
-https://github.com/maptime-ams/vector-tiles-workshop/wiki
-
-
-```
-https://t1.data.amsterdam.nl/wm/{z}/{x}/{y}.pbf 
-```
-
-## ESRI
-
-http://blogs.esri.nl/de-topografische-basiskaart-een-vertrouwd-beeld-met-nieuwe-technologie/
-
-https://tiles.arcgis.com/tiles/nSZVuSZjHpEZZbRo/arcgis/rest/services/Topo_RD/VectorTileServer/tile/1/0/0.pbf
-
-https://www.arcgis.com/home/item.html?id=c8cb478cd4da4206a56e2a2fba545ccf
-
-## Openmaptiles
-
-https://openmaptiles.com/downloads/europe/netherlands/
-
-
-## Maptiler
-[Maptiler]()
-
-```
-https://maps.tilehosting.com/data/v3.json?key=personalkey
-https://maps.tilehosting.com/data/v3/{z}/{x}/{y}.pbf?key=personalkey"
-```
-## Tilehosting
-
-https://www.tilehosting.com/
-
-```
-https://free.tilehosting.com/data/v3.json?key=*****
-```
-
-
-Want to make your own tiles? Check out the advanced part. 
+:arrow_right: Go to the next step [[MapboxGL js part 3]] for more advanced mapping!
+:arrow_right: When you are happy with your map go put it online with [[hosting on github]]! 
