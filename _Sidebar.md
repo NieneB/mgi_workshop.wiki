@@ -4,15 +4,15 @@
 
 ## **Workshop**
 
-* [[Mapbox studio]]
-* [[MapboxGL js part 1]]
-* [[MapboxGL js part 2]]
-* [[MapboxGL js part 3]]
+Introduction in [[Vector tiles]]
 
-[[Hosting on Github]]
+1. [[Mapbox studio]]
+2. [[MapboxGL js part 1]]
+3. [[MapboxGL js part 2]]
+4. [[MapboxGL js part 3]]
+5. [[Hosting on Github]]
 
-
-**Advanced**
+## **Advanced**
 
 [[Making your own]]
 
@@ -27,8 +27,8 @@
 ## **In case you need it**
 
 **In case you need it:**
+* [[Making a web page]]
 * [[Troubleshooting]] WebGL support? 
 * [[CORS headers]]
-* [[running things locally]]
-* [[Making a web page]]
+* [[Running things locally]]
 * [[Interesting Links]]

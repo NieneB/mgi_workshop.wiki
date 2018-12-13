@@ -19,3 +19,5 @@ As the name suggests, vector tiles contain vector data instead of the rendered i
 Mapbox have defined an open standard for vector map tiles called "vector-tile-spec" which uses Google protocol buffers for space-efficient data serialisation. Web Mercator is the projection of reference, but vector tiles may be used to represent data with any projection and tile extent scheme. It is also tied to the Mapnik rendering engine, using a "serialized version of the internal data that Mapnik uses".
 
 More about mapbox vector tile: https://www.mapbox.com/vector-tiles/specification/
+
+:arrow_right: Start with getting familiar with Vector Tiles in [[Mapbox Studio]]
