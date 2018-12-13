@@ -5,11 +5,11 @@
 ## **Workshop**
 
 * [[Mapbox studio]]
-* [[MapboxGL js deel 1]]
-* [[MapboxGL js deel 2]]
-* [[MapboxGL js deel 3]]
+* [[MapboxGL js part 1]]
+* [[MapboxGL js part 2]]
+* [[MapboxGL js part 3]]
 
-[[Hosting op Github]]
+[[Hosting on Github]]
 
 
 **Advanced**
