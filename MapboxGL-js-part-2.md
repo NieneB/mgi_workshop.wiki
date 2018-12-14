@@ -1,11 +1,10 @@
 # No access token! 
 
-The link `style: 'mapbox://styles/nieneb/cjg3h8yp80oi82rldxukpu0oi',` contains everything what is needed to show the vecotor tile map:
+The link `style: 'mapbox://styles/nieneb/cjg3h8yp80oi82rldxukpu0oi',` contains everything what is needed to show the vector tile map:
 
 - The vector tile source. 
 - The styling information.
 - Fonts and Glyphs
-
 
 Mapbox Studio's style editor provides the user interface where you can define your map style. Behind the scenes, Studio creates the style.json and hosts it on the Mapbox Styles API when published. This style is then accessible via endpoint to add to your map.
 
@@ -13,10 +12,10 @@ If we use the Mapbox hosting we need an access token. But we can also generate a
 
 The style definition is most commonly supplied in a `JSON` format. :link: Mapbox provides good documentation on the [style specifications](https://www.mapbox.com/mapbox-gl-js/style-spec/)
 
-Here we will make our own style.json. 
+Here we will learn how to make our own style object in JavaScript. 
 
 
-## The style.json
+## The style
 
 The map style itself is written as rules which define its visual appearance using the Mapbox GL Style Specification. It specifies:
 
@@ -25,10 +24,10 @@ The map style itself is written as rules which define its visual appearance usin
 * How to style the data when drawing it: [Layers](#layers)
 * Which fonts and icons to use: [Glyphs & Fonts](#glyps--fonts),   [Sprites & Icons](#sprites--icons)
 
-This is the basics of a style.json:  
+This is the basics of a style:
 
 ```js
-{
+var mystyle = {
     "version": 8,
     "name": "Mijn eigen Stijl",
     "sprite": "url",
@@ -40,12 +39,12 @@ This is the basics of a style.json:
 
 The 2 most important for now are the `sources` and the `layers`. The sources tell us where our data is coming from. Vector Tiles or GeoJSON data for example. By setting `layers` we can style every separate layer available in the vector tiles and assigning it colours etc. 
 
-In order to use this we need to add the style file to the JavaScript map definition, instead of the mapbox url. We can also remove the access token now. 
+In order to use this we need to create a style object in JavaScript and add it to the map definition, instead of the mapbox url. We can also remove the access token now. 
 
 ```js
 var map = new mapboxgl.Map({
         container: 'map',
-        style: 'style.json',
+        style: mystyle,
         hash: true,
         zoom: 11,
         pitch: 60,
@@ -53,9 +52,11 @@ var map = new mapboxgl.Map({
         center: [ 4.8, 52.4]
     });
 ```
-:arrow_forward: Save the style.json file in :open_file_folder:`yourDirectory`.
+:arrow_forward: Create a style object in your JavaScript `main.js` file. 
 
-:arrow_forward: Change the code in `main.js` so we are using our own style file. Remove the access token. 
+:arrow_forward: Change the mapbox url style into your own style object
+
+:arrow_forward: Remove your mapbox access token.
 
 ## Sources
 
@@ -69,6 +70,10 @@ For now we start with 1 source, namely our vector tiles that are hosted by PDOK:
     }
 },
 ```
+
+:information_source: The source name we give to it is `pdok` 
+
+:information_source: The type of source is `vector` and the url to the tiles is given. 
 
 ## Layers
 
@@ -122,6 +127,9 @@ We can go on and on with adding layers.
 
 :arrow_forward: Also have a look at the [PDOK Vector Tile documentation](https://github.com/PDOK/vectortiles-bgt-brt ) on how the vector tile set is build up.
 
+![pdok tiles 1](https://github.com/PDOK/vectortiles-bgt-brt/raw/master/img/schema_1.png)
+![pdok tiles](https://raw.githubusercontent.com/PDOK/vectortiles-bgt-brt/master/img/schema_2.png)
+
 
 ## Make a beautiful map visualization. 
 
@@ -137,15 +145,13 @@ Change your map settings so you get a nice view. Change colors, add extrusions a
 
 :link: Use and copy some inspiration from [this complete style.json](http://geodata.nationaalgeoregister.nl/beta/topotiles-viewer/styles/achtergrond.json)
 
-![pdok tiles 1](https://github.com/PDOK/vectortiles-bgt-brt/raw/master/img/schema_1.png)
-![pdok tiles](https://raw.githubusercontent.com/PDOK/vectortiles-bgt-brt/master/img/schema_2.png)
 
 For inspiration:
 :link: Have a look at https://www.mapbox.com/resources/guide-to-map-design-part-1.pdf
 
 ## Some styling tips.
 
-* The order of the layers in your `style.json` is the order of drawing. So first defined layer, "background", is drawn first, the next layer is drawn on top, etc. 
+* The order of the layers in your `style` is the order of drawing. So first defined layer, "background", is drawn first, the next layer is drawn on top, etc. 
 * The labels placing priority is also dependend on the layer order. Layers at the top have less drawing priority, layers at the bottom of the file have more drawing priority!  
 * Is your map slow? Check out :link: [Improve the performance of your MapboxGL map](https://www.mapbox.com/help/mapbox-gl-js-performance/)
 * Using a lot a fill-extrusions will also make your map slow. 
