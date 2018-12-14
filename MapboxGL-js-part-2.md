@@ -192,7 +192,7 @@ map.on('load', function (e) {
 
 :link: Read about GeoJSON format [ here](http://geojson.org/)
 
-:arrow_forward: Make your own GeoJSON [here](geojson.io)
+:arrow_forward: Make your own GeoJSON [here](http://geojson.io)
 
 ## Make a beautiful map visualization. 
 
