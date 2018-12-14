@@ -30,8 +30,6 @@ This is the basics of a style:
 var mystyle = {
     "version": 8,
     "name": "Mijn eigen Stijl",
-    "sprite": "url",
-    "glyphs": "url/{fontstack}/{range}.pbf",
     "sources": {...},
     "layers": [...]
 }
