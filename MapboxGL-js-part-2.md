@@ -36,6 +36,7 @@ var mystyle = {
     "layers": [...]
 }
 ```
+:arrow_forward: Create a style object in your JavaScript `main.js` file. 
 
 The 2 most important for now are the `sources` and the `layers`. The sources tell us where our data is coming from. Vector Tiles or GeoJSON data for example. By setting `layers` we can style every separate layer available in the vector tiles and assigning it colours etc. 
 
@@ -52,7 +53,6 @@ var map = new mapboxgl.Map({
         center: [ 4.8, 52.4]
     });
 ```
-:arrow_forward: Create a style object in your JavaScript `main.js` file. 
 
 :arrow_forward: Change the mapbox url style into your own style object
 
@@ -70,6 +70,8 @@ For now we start with 1 source, namely our vector tiles that are hosted by PDOK:
     }
 },
 ```
+
+:arrow_forward: Add this source to your `style` object.
 
 :information_source: The source name we give to it is `pdok` 
 
@@ -103,6 +105,8 @@ Next we can create layers, accordingly on what layers are available in the vecto
         }
     ]
 ```
+
+:arrow_forward: Add these `layers` to your `style` object.
 
 :information_source: The `"id"` is a custom name you give to the layer. You can give it any name you like.
 
