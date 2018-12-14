@@ -65,21 +65,21 @@ Let's start with adding a simple mouse move action!
 
 ```js
  //Adding hover effect
-     map.on("mousemove", "admin", function(e) {
-        panel.innerHTML = e.features[0].properties.name;
-        map.setFilter("admin-hover", ["==", "name", e.features[0].properties.name]);
-    });
+map.on("mousemove", "admin", function(e) {
+    panel.innerHTML = e.features[0].properties.name;
+    map.setFilter("admin-hover", ["==", "name", e.features[0].properties.name]);
+});
 
-    // Reset the state-fills-hover layer's filter when the mouse leaves the layer.
-    map.on("mouseleave", "admin", function() {
-        map.setFilter("admin-hover", ["==", "name", ""]);
-    });
+// Reset the state-fills-hover layer's filter when the mouse leaves the layer.
+map.on("mouseleave", "admin", function() {
+    map.setFilter("admin-hover", ["==", "name", ""]);
+});
 ```
 
 :arrow_forward: Add this code to your `main.js` JavaScript file.
 
 
-We need an extra layer in the `style.json`. We make the layer with an empty filter. So it does not show up on the map on initialization. With the `mousemove` event we can change the filter so the layer is rendered.  
+We need an extra layer in the `style`. We make the layer with an empty filter. So it does not show up on the map on initialization. With the `mousemove` event we can change the filter so the layer is rendered.  
 
 ```json
  {
@@ -96,7 +96,7 @@ We need an extra layer in the `style.json`. We make the layer with an empty filt
 },
 ```
 
-:arrow_forward: Add this to the `style.json` 
+:arrow_forward: Add this to the `style` object. 
 
 When you refresh your browser the Admin layer will change color on your mouse movement! 
 
@@ -107,15 +107,15 @@ We can also see attribute information about a feature on a mouse click.
 :arrow_forward: Add the following code to your JavaScript and change the `layer-name` to the layer you want to query. 
 
 ```js
-    // Get polygon infromation
-    map.on('click', 'layer-name', function (e) {
-    console.log(e.features[0]);
-    new mapboxgl.Popup()
-        .setLngLat(e.lngLat)
-        .setHTML(e.features[0].properties)
-        .addTo(map);
+// Get polygon infromation
+map.on('click', 'layer-name', function (e) {
+console.log(e.features[0]);
+new mapboxgl.Popup()
+    .setLngLat(e.lngLat)
+    .setHTML(e.features[0].properties)
+    .addTo(map);
 
-    });
+});
 ```
 
 :arrow_forward: Refresh your browser. Does the pop-up show up when you click on a feature? 
