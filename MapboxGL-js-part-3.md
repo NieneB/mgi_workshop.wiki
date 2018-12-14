@@ -31,28 +31,18 @@ The type of layer is `fill-extrusion`:
 
 ```
 {
-    "id": "aardbeving_extrusion",
+    "id": "building_extrusion",
     "type": "fill-extrusion",
-    "source": "aardbeving_buffer",
+    "source": "pdok",
+    "source-layer":"urban",
     "maxzoom": 22,
     "minzoom": 11,
-    "paint":{
-        "fill-extrusion-height": [
-                "interpolate",["linear"],["zoom"],
-                11, ["*", 10, ["get", "DEPTH"]],
-                15, [ "*", 100 , ["get", "DEPTH"]]
-        ],
-        "fill-extrusion-color":{
-            "type": "categorical",
-            "property": "TYPE",
-            "stops":[
-                ["ind", "#f3ec9c"],
-                ["tec", "#F5CB5B"]
-            ]
-        },
+    "paint": {
+        "fill-extrusion-height": 20,
+        "fill-extrusion-color": "#f37788",
         "fill-extrusion-opacity": 0.9
     }
-},
+}
 ```
 
 :arrow_forward: Try to get one or more layers in fill-extrusion. (extrusion == 2,5D )
@@ -108,7 +98,7 @@ We can also see attribute information about a feature on a mouse click.
 
 ```js
 // Get polygon infromation
-map.on('click', 'layer-name', function (e) {
+map.on('click', 'geojson-points', function (e) {
 console.log(e.features[0]);
 new mapboxgl.Popup()
     .setLngLat(e.lngLat)
@@ -132,51 +122,7 @@ On the Mapbox Example page there are more JavaScript interaction examples to fin
 
 ## Add another source
 
-It is possible to add multiple sources to your style.json. This can be another tile source or a GeoJSON for example. 
-
-
-### Tile Source
-
-### Adding a GeoJSON
-
-We can add multiple sources to our style spec. Let's add our points from the GeoJSON. 
-
-```json
-"aardbeving_points":{
-    "type": "geojson",
-    "data": "../cursusdata/aardbevingen_NL.geojson"
-}
-```
-:arrow_forward: Add the source to the `style.json` 
-
-And define a point layer:
-
-```
-{
-    "id": "aardbeving",
-    "type": "circle",
-    "source": "aardbeving_points",
-    "maxzoom": 22,
-    "minzoom": 0,
-    "paint":{
-        "circle-radius": 5,
-        "circle-color":{
-            "type": "categorical",
-            "property": "TYPE",
-            "stops":[
-                ["ind", "#f3ec9c"],
-                ["tec", "#F5CB5B"]
-            ]
-        }
-    }
-}
-```
-
-###  Slow?
-
-Adding a lot of GeoJSON's makes the map slow.. Therefore Vector Tiles are so important!
-
-
+It is possible to add multiple sources to your style. This can be another tile source or a GeoJSON for example. 
 
 ## PDOK 
 
@@ -230,8 +176,6 @@ https://www.tilehosting.com/
 ```
 https://free.tilehosting.com/data/v3.json?key=*****
 ```
-
-
 Want to make your own tiles? Check out the advanced part. 
 
 ## Glyphs & Fonts
@@ -297,7 +241,7 @@ Now we can add a label layer of type `symbol` :
 
 There are a lot of options to style your labels. Have a look at :https://www.mapbox.com/mapbox-gl-js/style-spec#layers-symbol 
 
-The most important is `"text-field" : "{name}"`. This takes the `name` attirubute to assign the label text.
+The most important is `"text-field" : "{name}"`. This takes the `name` attribute to assign the label text.
 
 Then `"text-font":"["Open Sans Regular"]` gets the Open Sans font which is available at our glyphs link.
 
