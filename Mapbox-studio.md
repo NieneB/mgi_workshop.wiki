@@ -16,7 +16,7 @@ Now you have yourself a Mapbox Access Token.
 ## Datasets & Tilesets
 We will start with uploading our own data.
 
-:arrow_forward:Go to `Tilesets` and add the `gemeenten2017.geojson` data from the workshop materials. 
+:arrow_forward:Go Download and add the [gemeenten2017.geojson(https://github.com/NieneB/foss4gNL_vector_tiles/raw/master/workshop_materials/data/geojson.zip) data from the workshop materials. 
 
 Mapbox Studio will now create your vector tile set from the GeoJSON. This can take a few minutes. It will show a pop-up when it is done. 
 
